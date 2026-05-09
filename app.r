@@ -1199,7 +1199,7 @@ server <- function(input, output, session) {
           lines(newdata$baseline_risk, pred$ci.ub, col = "red", lty = 2)
         }
       } else {
-        # Create placeholder plot
+        # Render an empty-state plot
         plot(0, 0, type = "n", xlim = c(0, 1), ylim = c(-2, 2),
              xlab = "Baseline Risk", ylab = "Effect",
              main = "Baseline Risk Meta-Regression\n(Run analysis first)")
@@ -1255,7 +1255,7 @@ server <- function(input, output, session) {
           lines(newdata$matched_covs, pred$ci.ub, col = "red", lty = 2)
         }
       } else {
-        # Create placeholder plot
+        # Render an empty-state plot
         plot(0, 0, type = "n", xlim = c(0, 1), ylim = c(-2, 2),
              xlab = input$covariate_var, ylab = "Effect",
              main = paste("Meta-Regression with", input$covariate_var, "\n(Run analysis first)"))
@@ -2017,7 +2017,7 @@ server <- function(input, output, session) {
               ylim = c(0, 100),
               names.arg = names(p_scores))
     } else {
-      # Placeholder if P-scores are not available
+      # Empty-state if P-scores are not available
       plot(0, 0, type = "n", axes = FALSE, xlab = "", ylab = "",
            main = "Ranking information not available")
       text(0, 0, "Ranking plot cannot be generated with current data")
@@ -2132,7 +2132,7 @@ server <- function(input, output, session) {
                legend = paste("R² =", round(r2, 3)),
                bty = "n")
       } else {
-        # Create placeholder if no pairwise data
+        # Render an empty state if no pairwise data
         plot(1, 1, type = "n", xlab = input$summary_covariate, ylab = "Effect",
              main = paste("Effect by", input$summary_covariate),
              xlim = c(min(covariate_data, na.rm = TRUE), max(covariate_data, na.rm = TRUE)),
@@ -2159,7 +2159,7 @@ server <- function(input, output, session) {
         abline(br$model$beta[1], br$model$beta[2], col = "red", lwd = 2)
         abline(h = 0, lty = 2)
       } else {
-        # Create placeholder
+        # Render an empty-state plot
         plot(1, 1, type = "n", xlab = "Baseline Risk", ylab = "Effect",
              main = paste("Effect by Baseline Risk (Reference:", input$summary_baseline, ")"),
              xlim = c(0, 1), ylim = c(-2, 2))
@@ -2210,8 +2210,8 @@ server <- function(input, output, session) {
               baseline_data$mean2 / max(abs(c(baseline_data$mean1, baseline_data$mean2)), na.rm = TRUE)
             )
           } else {
-            # For HR, use a simulated baseline risk
-            baseline_data$baseline_risk <- runif(nrow(baseline_data), 0.1, 0.4)
+            showNotification("Baseline-risk analysis for HR requires source baseline-risk data; simulated baseline risk is disabled.", type = "error")
+            return(NULL)
           }
         }
       }
@@ -2292,7 +2292,7 @@ server <- function(input, output, session) {
              pch = c(19, NA, NA),
              bty = "n")
     } else {
-      # Create placeholder plot
+      # Render an empty-state plot
       plot(0, 0, type = "n", xlim = c(0, 1), ylim = c(-2, 2),
            xlab = "Baseline Risk", ylab = "Effect",
            main = "Baseline Risk Meta-Regression\n(Run analysis first)")
@@ -2642,7 +2642,7 @@ server <- function(input, output, session) {
               side = 3, line = 0, cex = 0.8)
       }
     } else {
-      # Create placeholder plot
+      # Render an empty-state plot
       plot(0, 0, type = "n", xlim = c(0, 1), ylim = c(-2, 2),
            xlab = input$covariate_var, ylab = "Effect",
            main = paste("Meta-Regression with", input$covariate_var, "\n(Run analysis first)"))
@@ -2761,7 +2761,7 @@ server <- function(input, output, session) {
               side = 3, line = 0.5, cex = 0.7)
       }
     } else {
-      # Show placeholder asking to run meta-regression
+      # Show an empty state asking to run meta-regression
       plot(0, 0, type = "n", xlim = c(0, 1), ylim = c(0, 1),
            xlab = "", ylab = "",
            main = "Covariate-Adjusted Rankings")
@@ -2779,7 +2779,7 @@ server <- function(input, output, session) {
     bubble_data <- mr$data %>%
       filter(treat1 == input$bubble_treatment | treat2 == input$bubble_treatment)
     
-    # Create placeholder if not enough data
+    # Render an empty state if not enough data
     if (nrow(bubble_data) < 2) {
       plot(0, 0, type = "n", xlim = c(0, 1), ylim = c(0, 1),
            xlab = "", ylab = "",
